@@ -21,7 +21,7 @@ export const BLOCKCHAIN_CONFIG = {
   RPC_URL: import.meta.env.VITE_RPC_URL || "", // Should be set in backend .env
 
   // Backend API - Story Protocol Backend
-  API_URL: import.meta.env.VITE_API_URL || "http://localhost:8000",
+  API_URL: import.meta.env.VITE_API_URL || "https://signet-production.up.railway.app/",
 
   // Gasless Transaction (Optional - not used with Story Protocol backend)
   FORWARDER_ADDRESS: import.meta.env.VITE_FORWARDER_ADDRESS || "",
