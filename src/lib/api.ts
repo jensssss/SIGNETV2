@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "https://signet-production.up.railway.app/";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -185,7 +185,7 @@ export const getAllContents = async () => {
     const mappedContents = backendData.map(mapBackendToFrontend);
 
     // Sort by timestamp (newest first) - using generated timestamp
-    mappedContents.sort((a: any, b: any) => b.timestamp - a.timestamp);
+    mappedContents.sort((a, b) => b.timestamp - a.timestamp);
 
     return {
       contents: mappedContents,
@@ -215,9 +215,50 @@ export const getMyContents = async (ownerAddress?: string) => {
 
     // Map to frontend format and sort by timestamp (newest first)
     const mappedContents = filteredData.map(mapBackendToFrontend);
-    mappedContents.sort((a: any, b: any) => b.timestamp - a.timestamp);
+    mappedContents.sort((a, b) => b.timestamp - a.timestamp);
 
     return mappedContents;
+  } catch (error) {
+    const errorMessage = handleApiError(error);
+    throw new Error(errorMessage);
+  }
+};
+
+// Report infringement - generates takedown PDF
+// Backend endpoint: POST /report
+// Parameters: scam_filename (string), original_ip_id (string), similarity (string)
+// Returns: PDF file (blob)
+export const reportInfringement = async (
+  scamFilename: string,
+  originalIpId: string,
+  similarity: number
+) => {
+  try {
+    const formData = new FormData();
+    formData.append("scam_filename", scamFilename);
+    formData.append("original_ip_id", originalIpId);
+    formData.append("similarity", similarity.toString());
+
+    const response = await api.post("/report", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      responseType: "blob", // Important: expect binary data (PDF)
+      timeout: 60000,
+    });
+
+    // Create blob URL and trigger download
+    const blob = new Blob([response.data], { type: "application/pdf" });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "evidence.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+
+    return { success: true };
   } catch (error) {
     const errorMessage = handleApiError(error);
     throw new Error(errorMessage);
