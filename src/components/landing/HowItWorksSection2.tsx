@@ -42,7 +42,7 @@ export const HowItWorksSection2 = () => {
   // Spotlight effect for container
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const [isHovering, setIsHovering] = useState(false);
+  const [, setIsHovering] = useState(false);
 
   function handleMouseMove({
     currentTarget,

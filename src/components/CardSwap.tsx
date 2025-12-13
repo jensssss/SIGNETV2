@@ -210,14 +210,12 @@ const CardSwap: React.FC<CardSwapProps> = ({
       tlRef.current?.pause();
       clearInterval(intervalRef.current);
 
-      // Get the current front card (will move to back)
-      const currentFront = order.current[0];
+ // Move clicked card to front
+const newOrder = [
+  clickedIndex,
+  ...order.current.filter((idx) => idx !== clickedIndex),
+];
 
-      // Move clicked card to front, current front goes to back
-      const newOrder = [
-        clickedIndex,
-        ...order.current.filter((idx) => idx !== clickedIndex),
-      ];
 
       // Animate cards to new positions
       const tl = gsap.timeline();
