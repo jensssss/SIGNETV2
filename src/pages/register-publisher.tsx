@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlowButton } from "@/components/ui/glow-button";
 import {
-  CheckCircle2,
   ShieldCheck,
   ArrowRight,
   Wallet,
