@@ -85,8 +85,8 @@ export function LandingNavbar({
     <>
       <motion.nav
         className={`fixed top-4 left-4 right-4 z-40 rounded-full transition-all duration-300 ${scrolled
-            ? "border border-white/[0.1] dark:border-white/[0.08] bg-background/30 dark:bg-black/30 backdrop-blur-[12px] shadow-[0_8px_32px_rgba(0,0,0,0.15)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-            : "border border-white/[0.1] dark:border-white/[0.08] bg-background/20 dark:bg-black/20 backdrop-blur-[12px] shadow-[0_4px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
+          ? "border border-white/[0.1] dark:border-white/[0.08] bg-background/30 dark:bg-black/30 backdrop-blur-[12px] shadow-[0_8px_32px_rgba(0,0,0,0.15)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+          : "border border-white/[0.1] dark:border-white/[0.08] bg-background/20 dark:bg-black/20 backdrop-blur-[12px] shadow-[0_4px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
           }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -107,6 +107,14 @@ export function LandingNavbar({
           </div>
 
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-sm font-medium text-muted-foreground">
+
+            <a
+              href="/"
+              className="hover:text-foreground transition-colors"
+            >
+              Home
+            </a>
+
             <a
               href="#features"
               className="hover:text-foreground transition-colors"
@@ -134,12 +142,6 @@ export function LandingNavbar({
                 Register
               </span>
             </Link>
-            {/* API Docs link - Hidden */}
-            {/* <Link href="/docs">
-              <span className="hover:text-foreground transition-colors cursor-pointer">
-                API Docs
-              </span>
-            </Link> */}
           </div>
 
           <div className="flex items-center gap-4">
