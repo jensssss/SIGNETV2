@@ -5,7 +5,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   ExternalLink,
-  Building2,
   Wallet,
   Hash,
   FileText,
@@ -60,10 +59,7 @@ type VerifyResultProps = {
   scamFilename?: string; // Filename of the file that was verified (the potential scam)
 };
 
-const formatAddress = (address: string) => {
-  if (!address) return "";
-  return `${address.slice(0, 6)}...${address.slice(-4)}`;
-};
+
 
 // Helper function to convert IPFS URI to gateway URL
 const toGatewayUrl = (ipfsUri: string): string => {
@@ -296,42 +292,34 @@ export function VerifyResult({ result, scamFilename }: VerifyResultProps) {
           {result.publisher && (
             <div className="bg-white/[0.05] dark:bg-black/40 rounded-xl p-6 border border-gray-300 dark:border-white/[0.08] space-y-4">
               <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                <Building2 className="w-4 h-4" />
+                <Wallet className="w-4 h-4" />
                 Publisher Identity
               </h4>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center border border-blue-500/30 dark:border-blue-500/30">
-                  <Building2 className="w-6 h-6 text-blue-400" />
+                <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center border border-blue-500/30 dark:border-blue-500/30">
+                  <Wallet className="w-6 h-6 text-blue-400" />
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <p className="font-semibold text-foreground">
-                      {result.publisher.name}
-                    </p>
-                    {result.publisher.verified && (
-                      <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Wallet className="w-4 h-4" />
-                    <span className="font-mono">
-                      {formatAddress(result.publisher.wallet)}
-                    </span>
-                    <button
-                      onClick={() =>
-                        handleCopy(result.publisher!.wallet, "publisher-wallet")
-                      }
-                      className="p-1 hover:bg-white/[0.1] dark:hover:bg-white/[0.1] rounded transition-colors"
-                    >
-                      <Copy
-                        className={`w-3.5 h-3.5 ${
-                          copied === "publisher-wallet"
-                            ? "text-green-400"
-                            : "text-muted-foreground"
-                        }`}
-                      />
-                    </button>
-                  </div>
+                <div className="flex-1 flex items-center gap-3">
+                  <p className="font-mono text-foreground text-sm md:text-base break-all">
+                    {result.publisher.wallet}
+                  </p>
+                  {result.publisher.verified && (
+                    <CheckCircle2 className="w-5 h-5 text-blue-400" />
+                  )}
+                  <button
+                    onClick={() =>
+                      handleCopy(result.publisher!.wallet, "publisher-wallet")
+                    }
+                    className="p-1.5 hover:bg-white/[0.1] dark:hover:bg-white/[0.1] rounded transition-colors"
+                  >
+                    <Copy
+                      className={`w-4 h-4 ${
+                        copied === "publisher-wallet"
+                          ? "text-green-400"
+                          : "text-muted-foreground"
+                      }`}
+                    />
+                  </button>
                 </div>
               </div>
             </div>

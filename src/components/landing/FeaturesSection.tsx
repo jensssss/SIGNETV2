@@ -4,9 +4,7 @@ import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
 import {
   Fingerprint,
   Lock,
-  Zap,
   ShieldCheck,
-  Activity,
   Search,
   X,
   ArrowRight,
@@ -33,24 +31,13 @@ const FEATURES = [
     title: "Immutable Record",
     shortDesc: "Every signature is permanently stored on Story Protocol.",
     longDesc:
-      "We leverage Story Protocol's IP Asset Registry to create an unalterable timestamp and proof of existence for every piece of content. Once registered as an IP Asset with attached licensing, it cannot be changed, deleted, or censored, providing a mathematically verifiable chain of custody from the moment of creation.",
+      "Every content is first minted as an NFT, then registered as an Intellectual Property (IP) Asset on Story Protocol. Finally, a programmable license is attached to the IP, creating an immutable and verifiable chain of ownership and usage rights on the blockchain.",
     tags: ["Blockchain", "Story Protocol", "Security"],
     gradient: "from-purple-500/20 to-pink-500/20",
     border: "group-hover:border-purple-500/50",
     colSpan: "md:col-span-1",
   },
-  {
-    id: "verification-api",
-    icon: Zap,
-    title: "Verification API",
-    shortDesc: "Enterprise-grade API for bulk checking at scale.",
-    longDesc:
-      "Built for platforms that handle millions of uploads. Our high-performance REST and GraphQL APIs allow social media networks, news organizations, and marketplaces to automatically verify content authenticity in real-time before it's published to their users.",
-    tags: ["Developer Tools", "High Performance", "Scalable"],
-    gradient: "from-amber-500/20 to-orange-500/20",
-    border: "group-hover:border-amber-500/50",
-    colSpan: "md:col-span-1",
-  },
+
   {
     id: "publisher-identity",
     icon: ShieldCheck,
@@ -63,18 +50,7 @@ const FEATURES = [
     border: "group-hover:border-emerald-500/50",
     colSpan: "md:col-span-2",
   },
-  {
-    id: "anti-deepfake",
-    icon: Activity,
-    title: "Anti-Deepfake Defense",
-    shortDesc: "Identify synthetic media instantly.",
-    longDesc:
-      "Our multi-layered defense system combines metadata analysis, provenance tracking, and AI detection models to flag potentially synthetic content. We provide a 'Trust Score' for every piece of media, giving users context about its origin and integrity.",
-    tags: ["AI Safety", "Deepfake Detection", "Protection"],
-    gradient: "from-red-500/20 to-rose-500/20",
-    border: "group-hover:border-red-500/50",
-    colSpan: "md:col-span-1",
-  },
+
   {
     id: "public-portal",
     icon: Search,
@@ -179,13 +155,13 @@ export function FeaturesSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(280px,auto)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-[minmax(280px,auto)]">
           {FEATURES.map((feature) => (
             <SpotlightCard
               key={feature.id}
               layoutId={`card-${feature.id}`}
               onClick={() => setSelectedId(feature.id)}
-              className={feature.colSpan}
+              className=""
               gradient={feature.gradient}
             >
               <div className="p-8 h-full flex flex-col">

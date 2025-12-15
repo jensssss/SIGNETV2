@@ -10,7 +10,7 @@ const FAQ_ITEMS = [
     },
     {
         q: "Why blockchain?",
-        a: "Once registered as IP Assets on Story Protocol, fingerprints cannot be modified, deleted, or tampered with, providing an immutable and verifiable record of authenticity. Story Protocol's ecosystem provides IP Asset registration and licensing capabilities with high speed and low costs.",
+        a: "We use Story Protocol to turn your content into Programmable IP. Your content is minted as an NFT, registered as an IP Asset, and attached with a programmable license. This creates a transparent, immutable chain of custody that cannot be manipulated.",
     },
     {
         q: "Who is SIGNET for?",
@@ -21,8 +21,8 @@ const FAQ_ITEMS = [
         a: "Yes, the verification portal is open to the public, allowing anyone to check content authenticity against our blockchain records instantly without needing an account.",
     },
     {
-        q: "How do I integrate the API?",
-        a: "Our API is RESTful and easy to integrate. You can generate an API key from your dashboard and start sending verification requests immediately. Check our documentation for code examples in Python, Node.js, and Go.",
+        q: "Do you store my files?",
+        a: "Your files are stored securely on IPFS (InterPlanetary File System), a decentralized storage network. This ensures your content is always accessible, tamper-proof, and distributed across the network, while the digital fingerprint is anchored on the blockchain.",
     },
 ];
 

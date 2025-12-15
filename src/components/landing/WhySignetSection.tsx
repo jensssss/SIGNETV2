@@ -12,7 +12,7 @@ const BENEFITS = [
   {
     icon: Scale,
     title: "Legal & Compliance Ready",
-    desc: "Immutable proofs for audits, legal cases, and reporting.",
+    desc: "Immutable proofs on Story Protocol for audits, legal cases, and reporting.",
   },
   {
     icon: Building2,

@@ -204,22 +204,20 @@ export const PricingSection = ({ onConnect }: PricingSectionProps) => {
             period: "Forever",
             icon: Users,
             features: [
-                "Content Registration & Hashing",
-                "Lisk Blockchain Storage",
-                "Unlimited Verification",
+                "Content Hashing & NFT Minting",
+                "IP Asset Registration",
+                "Story Protocol Licensing",
                 "Community Support"
             ],
             details: [
                 "✅ Upload and register unlimited content",
                 "✅ Automatic perceptual hashing (pHash)",
-                "✅ Store fingerprints on Lisk L2 blockchain",
-                "✅ Public verification portal access",
+                "✅ Mint NFT & Register IP on Story Protocol",
+                "✅ Attach Programmable License (PIL)",
                 "✅ Real-time verification results",
                 "✅ Email notifications for submissions",
                 "✅ Community Discord support",
-                "✅ API access for basic integrations",
-                "✅ Mobile-responsive dashboard",
-                "✅ Export verification reports (PDF)"
+                "✅ Mobile-responsive dashboard"
             ],
             cta: "Start Verifying",
             action: onConnect,
@@ -274,7 +272,7 @@ export const PricingSection = ({ onConnect }: PricingSectionProps) => {
                     className="text-center mb-16"
                 >
                     <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-                        Simple, Transparent Pricing
+                        Simple & Transparent Pricing
                     </h2>
                     <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
                         Pricing is transparent and simple. No hidden fees or contracts.

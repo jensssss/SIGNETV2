@@ -176,12 +176,14 @@ export default function RegisterPublisher() {
                     <p className="text-muted-foreground mb-8 text-lg">
                       Your wallet is already registered as a Publisher.
                     </p>
-                    <Link href="/dashboard">
-                      <GlowButton className="min-w-[200px]">
-                        Go to Dashboard
-                        <ArrowRight className="ml-2 w-4 h-4" />
-                      </GlowButton>
-                    </Link>
+                    <div className="flex justify-center">
+                      <Link href="/dashboard">
+                        <GlowButton className="min-w-[200px]">
+                          Go to Dashboard
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </GlowButton>
+                      </Link>
+                    </div>
                   </GlassCard>
                 </motion.div>
               ) : (
