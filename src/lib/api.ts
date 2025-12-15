@@ -180,11 +180,12 @@ const mapBackendToFrontend = (item: any): FrontendContent => {
 export const getAllContents = async () => {
   try {
     const response = await api.get("/list");
-    const backendData: any[] = response.data || [];
+    const backendData: any[] = Array.isArray(response.data) ? response.data : [];
 
     const mappedContents: FrontendContent[] =
       backendData.map(mapBackendToFrontend);
 
+    // Sort by timestamp (newest first - most recent registration on top)
     mappedContents.sort(
       (a: FrontendContent, b: FrontendContent) =>
         b.timestamp - a.timestamp
